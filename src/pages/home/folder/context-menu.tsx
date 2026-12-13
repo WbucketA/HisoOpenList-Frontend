@@ -99,7 +99,7 @@ export const ContextMenu = () => {
       </Item>
       <Item
         // 目录也可以生成种子：后端会递归展开目录下的所有文件
-        hidden={() => isShare() || !haveSelected()}
+        hidden={() => isShare() || !haveSelected() || true} //HISO : 取消生成种子按钮
         onClick={() => {
           const objs = selectedObjs()
           bus.emit("generate_transfer_seed", {
@@ -197,6 +197,9 @@ export const ContextMenu = () => {
           }}
         >
           <ItemContent name="download" />
+        </Item>
+        <Item onClick={sendToAria2}>
+          <ItemContent name="send_aria2" />
         </Item>
         <Submenu
           hidden={({ props }) => {

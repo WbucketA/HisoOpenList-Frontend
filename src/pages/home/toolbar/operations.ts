@@ -1,7 +1,7 @@
 import { IconTypes } from "solid-icons"
 import { TiDeleteOutline } from "solid-icons/ti"
 import { CgRename, CgShare } from "solid-icons/cg"
-import { TbArchive, TbFileArrowRight } from "solid-icons/tb"
+import { TbArchive, TbCloudDownload, TbFileArrowRight } from "solid-icons/tb"
 import { TbCopy, TbLink } from "solid-icons/tb"
 import { AiTwotoneDelete } from "solid-icons/ai"
 import { CgFileAdd, CgFolderAdd, CgFolderRemove } from "solid-icons/cg"
@@ -33,6 +33,7 @@ export const operations: Operations = {
   new_file: { icon: CgFileAdd, p: true },
   cancel_select: { icon: TiDeleteOutline },
   download: { icon: AiOutlineCloudDownload, color: "$primary9" },
+  send_aria2: { icon: TbCloudDownload, color: "$accent9" },
   share: { icon: CgShare, color: "$primary9" },
   offline_download_torrent: { icon: FaSolidMagnet, color: "$accent9" },
   generate_transfer_seed: { icon: FaSolidSeedling, color: "$success9" },
