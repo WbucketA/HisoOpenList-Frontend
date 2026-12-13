@@ -49,6 +49,25 @@ const iconMap = {
   cast: SiAsciinema,
 }
 
+const iconColorMap: Record<string, string> = {
+  "dmg,ipa,plist,tipa": "#94a3b8",
+  "exe,msi": "#38bdf8",
+  apk: "#3ddc84",
+  db: "#f59e0b",
+  md: "#38bdf8",
+  epub: "#f59e0b",
+  iso: "#a78bfa",
+  m3u8: "#ec4899",
+  "doc,docx": "#3b82f6",
+  "xls,xlsx": "#22c55e",
+  "ppt,pptx": "#f97316",
+  pdf: "#ef4444",
+  psd: "#31a8ff",
+  ai: "#ff9a00",
+  url: "#22d3ee",
+  cast: "#a78bfa",
+}
+
 export const getIconByTypeAndName = (type: number, name: string) => {
   if (type !== ObjType.FOLDER) {
     for (const [extensions, icon] of Object.entries(iconMap)) {
@@ -91,4 +110,35 @@ export const getIconByTypeAndName = (type: number, name: string) => {
 
 export const getIconByObj = (obj: Pick<Obj, "type" | "name">) => {
   return getIconByTypeAndName(obj.type, obj.name)
+}
+
+export const getIconColorByTypeAndName = (type: number, name: string) => {
+  if (type !== ObjType.FOLDER) {
+    for (const [extensions, color] of Object.entries(iconColorMap)) {
+      if (extensions.split(",").includes(ext(name).toLowerCase())) {
+        return color
+      }
+    }
+    if (isArchive(name)) {
+      return "#eab308"
+    }
+  }
+  switch (type) {
+    case ObjType.FOLDER:
+      return "#f5b942"
+    case ObjType.VIDEO:
+      return "#ec4899"
+    case ObjType.AUDIO:
+      return "#8b5cf6"
+    case ObjType.TEXT:
+      return "#94a3b8"
+    case ObjType.IMAGE:
+      return "#a855f7"
+    default:
+      return "#64748b"
+  }
+}
+
+export const getIconColorByObj = (obj: Pick<Obj, "type" | "name">) => {
+  return getIconColorByTypeAndName(obj.type, obj.name)
 }

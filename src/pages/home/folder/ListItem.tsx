@@ -13,7 +13,6 @@ import { LinkWithPush } from "~/components"
 import { usePath, useRouter, useUtil } from "~/hooks"
 import {
   checkboxOpen,
-  getMainColor,
   getSettingBool,
   local,
   OrderBy,
@@ -30,7 +29,7 @@ import {
   toReadableUsage,
   nearlyFull,
 } from "~/utils"
-import { getIconByObj } from "~/utils/icon"
+import { getIconByObj, getIconColorByObj } from "~/utils/icon"
 import { ItemCheckbox, useSelectWithMouse } from "./helper"
 
 export interface Col {
@@ -129,7 +128,7 @@ export const ListItem = (props: { obj: StoreObj; index: number }) => {
           <Icon
             class="icon"
             boxSize="$6"
-            color={getMainColor()}
+            color={getIconColorByObj(props.obj)}
             as={getIconByObj(props.obj)}
             mr="$1"
             cursor={props.obj.type !== ObjType.IMAGE ? "inherit" : "pointer"}

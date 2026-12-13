@@ -24,15 +24,7 @@ import {
   onCleanup,
 } from "solid-js"
 import { Dynamic } from "solid-js/web"
-import {
-  getMainColor,
-  local,
-  me,
-  OrderBy,
-  password,
-  objStore,
-  ObjStore,
-} from "~/store"
+import { local, me, OrderBy, password, objStore, ObjStore } from "~/store"
 import {
   Obj,
   ObjTree,
@@ -60,7 +52,7 @@ import {
 import naturalSort from "typescript-natural-sort"
 import Password from "~/pages/home/Password"
 import { useSelectWithMouse } from "~/pages/home/folder/helper"
-import { getIconByObj } from "~/utils/icon"
+import { getIconByObj, getIconColorByObj } from "~/utils/icon"
 import createMutex from "~/utils/mutex"
 import { Item, Menu, useContextMenu } from "solid-contextmenu"
 import { TbCopy, TbLink } from "solid-icons/tb"
@@ -122,7 +114,7 @@ const ListItem = (props: ListItemProps) => {
           <Icon
             class="icon"
             boxSize="$6"
-            color={getMainColor()}
+            color={getIconColorByObj(props.obj)}
             as={getIconByObj(props.obj)}
             mr="$1"
           />

@@ -33,7 +33,7 @@ import {
   SelectWrapper,
 } from "~/components"
 import { useFetch, usePath, useRouter, useT } from "~/hooks"
-import { getMainColor, me, password } from "~/store"
+import { me, password } from "~/store"
 import { SearchNode } from "~/types"
 import {
   bus,
@@ -45,7 +45,7 @@ import {
   pathJoin,
 } from "~/utils"
 import { isMac } from "~/utils/compatibility"
-import { getIconByObj } from "~/utils/icon"
+import { getIconByObj, getIconColorByObj } from "~/utils/icon"
 
 // class MarkKeywords {
 //   root
@@ -146,7 +146,7 @@ const SearchResult = (props: { node: SearchNode; keywords: string }) => {
       <Icon
         class="icon"
         boxSize="$6"
-        color={getMainColor()}
+        color={getIconColorByObj(props.node)}
         as={getIconByObj(props.node)}
         mr="$1"
       />

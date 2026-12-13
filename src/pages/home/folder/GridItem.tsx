@@ -4,10 +4,10 @@ import { useContextMenu } from "solid-contextmenu"
 import { batch, Show } from "solid-js"
 import { CenterLoading, LinkWithPush, ImageWithError } from "~/components"
 import { usePath, useRouter, useUtil } from "~/hooks"
-import { checkboxOpen, getMainColor, local, selectIndex } from "~/store"
+import { checkboxOpen, local, selectIndex } from "~/store"
 import { ObjType, StoreObj } from "~/types"
 import { bus, hoverColor } from "~/utils"
-import { getIconByObj } from "~/utils/icon"
+import { getIconByObj, getIconColorByObj } from "~/utils/icon"
 import { ItemCheckbox, useSelectWithMouse } from "./helper"
 
 export const GridItem = (props: { obj: StoreObj; index: number }) => {
@@ -18,7 +18,7 @@ export const GridItem = (props: { obj: StoreObj; index: number }) => {
   const { setPathAs } = usePath()
   const objIcon = (
     <Icon
-      color={getMainColor()}
+      color={getIconColorByObj(props.obj)}
       boxSize={`${parseInt(local["grid_item_size"]) - 30}px`}
       as={getIconByObj(props.obj)}
     />

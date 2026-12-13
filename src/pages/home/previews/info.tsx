@@ -1,9 +1,9 @@
 import { Heading, Icon, Image, Text, VStack } from "@hope-ui/solid"
 import { JSXElement } from "solid-js"
 import { useT } from "~/hooks"
-import { getMainColor, objStore } from "~/store"
+import { objStore } from "~/store"
 import { formatDate, getFileSize } from "~/utils"
-import { getIconByObj } from "~/utils/icon"
+import { getIconByObj, getIconColorByObj } from "~/utils/icon"
 
 export const FileInfo = (props: { children: JSXElement }) => {
   const t = useT()
@@ -13,7 +13,7 @@ export const FileInfo = (props: { children: JSXElement }) => {
         boxSize="$20"
         fallback={
           <Icon
-            color={getMainColor()}
+            color={getIconColorByObj(objStore.obj)}
             boxSize="$20"
             as={getIconByObj(objStore.obj)}
           />
