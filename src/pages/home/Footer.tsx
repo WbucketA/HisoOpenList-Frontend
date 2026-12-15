@@ -10,17 +10,13 @@ export const Footer = () => {
   return (
     <VStack class="footer" w="$full" py="$4">
       <HStack spacing="$1">
-        <Anchor href="https://github.com/OpenListTeam/OpenList" external>
-          {t("home.footer.powered_by")}
-        </Anchor>
-        <span>|</span>
         <AnchorWithBase
-          as={Link}
-          href={UserMethods.is_guest(me()) ? "/@login" : "/@manage"}
+          as={UserMethods.is_guest(me()) ? "p" : Link}
+          href={UserMethods.is_guest(me()) ? "" : "/@manage"}
         >
-          {t(UserMethods.is_guest(me()) ? "login.login" : "home.footer.manage")}
+          {t(UserMethods.is_guest(me()) ? "" : "home.footer.manage")}
         </AnchorWithBase>
       </HStack>
     </VStack>
   )
-}
+} //去掉了footer

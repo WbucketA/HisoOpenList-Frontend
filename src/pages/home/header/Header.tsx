@@ -20,6 +20,7 @@ import { Container } from "../Container"
 import { bus } from "~/utils"
 import { Layout } from "./layout"
 import { isMac } from "~/utils/compatibility"
+import { DayNight } from "../../../components/DaynightSwitch"
 
 export const Header = (props: { flush?: boolean } = {}) => {
   const { pathname } = useRouter()
@@ -80,6 +81,19 @@ export const Header = (props: { flush?: boolean } = {}) => {
           <Show when={!isMediaPage()}>
             <Layout />
           </Show>
+          <HStack
+            bgColor={changeColor(getMainColor(), { alpha: 0.15 })}
+            rounded="$md"
+            justifyContent="space-between"
+            border="2px solid transparent"
+            cursor="pointer"
+            style={{ transition: "background-color 0.2s" }}
+            _hover={{
+              bgColor: changeColor(getMainColor(), { alpha: 0.2 }),
+            }}
+          >
+            <DayNight />
+          </HStack>
         </Show>
       </HStack>
     </HStack>
