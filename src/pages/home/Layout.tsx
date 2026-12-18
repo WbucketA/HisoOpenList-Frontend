@@ -6,7 +6,7 @@ import { Body } from "./Body"
 import { Footer } from "./Footer"
 import { Header } from "./header/Header"
 import { Toolbar } from "./toolbar/Toolbar"
-
+import { BgImg } from "./BgImg"
 const Index = () => {
   useTitle(getSetting("site_title"))
   const announcement = getSetting("announcement")
@@ -19,6 +19,7 @@ const Index = () => {
       <Toolbar />
       <Body />
       <Footer />
+      <BgImg />
     </>
   )
 }

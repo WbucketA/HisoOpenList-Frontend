@@ -82,7 +82,7 @@ export const Obj = () => {
       class="obj-box"
       w="$full"
       rounded="$xl"
-      bgColor={cardBg()}
+      bgColor={"$background"}
       p="$2"
       shadow="$lg"
       spacing="$2"

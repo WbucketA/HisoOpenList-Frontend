@@ -9,7 +9,7 @@ export function Readme(props: {
   files: string[]
   fromMeta: keyof typeof objStore
 }) {
-  const cardBg = useColorModeValue("white", "$neutral3")
+  const cardBg = useColorModeValue("$background", "$neutral3")
   const { proxyLink } = useLink()
   const { pathname } = useRouter()
   const readme = createMemo(

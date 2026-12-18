@@ -6,7 +6,13 @@ const theme: HopeThemeConfig = {
   lightTheme: {
     colors: {
       // background: "$neutral2",
-      background: "#f7f8fa",
+      background: "#f7f8faaa",
+    },
+  },
+  darkTheme: {
+    colors: {
+      neutral3: "#202425aa",
+      neutral1: "#1a1d1eaa",
     },
   },
   components: {
